@@ -13,6 +13,8 @@ export const Route = createFileRoute("/contact")({
         content: "Discutons de votre projet — Jenovic Ilambu, développeur fullstack à Kinshasa.",
       },
       { property: "og:title", content: "Contact — Jenovic Ilambu" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         property: "og:description",
         content: "Discutons de votre projet — disponible pour collaborer.",

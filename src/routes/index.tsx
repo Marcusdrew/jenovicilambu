@@ -2,7 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { profile, projects, skills } from "@/data/portfolio";
+import { profile, skills } from "@/data/portfolio";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { githubProjectsQuery } from "@/lib/github-projects.query";
+import { projectCounts } from "@/lib/github-projects";
 import { ProjectRow } from "@/components/ProjectRow";
 import { Reveal, MaskReveal, SplitWords } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
@@ -10,6 +13,9 @@ import { ProcessSection } from "@/components/ProcessSection";
 import { MagneticButton } from "@/components/MagneticButton";
 
 export const Route = createFileRoute("/")({
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(githubProjectsQuery); },
+  errorComponent: () => <p className="px-6 pt-40 text-muted-foreground">Impossible de charger les projets. Réessayez dans un instant.</p>,
+  notFoundComponent: () => <p className="px-6 pt-40 text-muted-foreground">Page introuvable.</p>,
   head: () => ({
     meta: [
       { title: "Jenovic Ilambu — Développeur Fullstack à Kinshasa" },
@@ -25,12 +31,17 @@ export const Route = createFileRoute("/")({
           "Portfolio de Jenovic Ilambu — sites vitrines, plateformes web et solutions sur-mesure depuis Kinshasa.",
       },
       { property: "og:image", content: "https://avatars.githubusercontent.com/u/183597529?v=4" },
+      { name: "twitter:image", content: "https://avatars.githubusercontent.com/u/183597529?v=4" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: HomePage,
 });
 
 function HomePage() {
+  const { data: projects } = useSuspenseQuery(githubProjectsQuery);
+  const counts = projectCounts(projects);
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -192,8 +203,8 @@ function HomePage() {
             </Reveal>
             <Reveal delay={0.35}>
               <div className="pt-8 grid grid-cols-3 gap-4 border-t border-border">
-                <Stat n="16" label="Projets livrés" />
-                <Stat n="13" label="Démos en ligne" />
+                <Stat n={String(counts.total).padStart(2, "0")} label="Projets" />
+                <Stat n={String(counts.demos).padStart(2, "0")} label="Démos" />
                 <Stat n="100%" label="Engagement" />
               </div>
             </Reveal>

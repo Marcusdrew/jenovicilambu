@@ -1,10 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
-import { projects } from "@/data/portfolio";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { githubProjectsQuery } from "@/lib/github-projects.query";
 import { Reveal, MaskReveal, SplitWords } from "@/components/Reveal";
 
 export const Route = createFileRoute("/projets_/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params, context }) => {
+    const projects = await context.queryClient.ensureQueryData(githubProjectsQuery);
     const project = projects.find((p) => p.slug === params.slug);
     if (!project) throw notFound();
     return { project };
@@ -17,6 +19,9 @@ export const Route = createFileRoute("/projets_/$slug")({
           { property: "og:title", content: `${loaderData.project.title} — Jenovic Ilambu` },
           { property: "og:description", content: loaderData.project.description },
           { property: "og:image", content: loaderData.project.cover },
+          { name: "twitter:image", content: loaderData.project.cover },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
         ]
       : [],
   }),
@@ -32,10 +37,14 @@ export const Route = createFileRoute("/projets_/$slug")({
     </div>
   ),
   component: ProjectDetail,
+  errorComponent: () => <p className="px-6 pt-40 text-muted-foreground">Impossible de charger ce projet. Réessayez dans un instant.</p>,
 });
 
 function ProjectDetail() {
-  const { project } = Route.useLoaderData();
+  const { data: projects } = useSuspenseQuery(githubProjectsQuery);
+  const { slug } = Route.useParams();
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) return <div className="px-6 pt-40"><h1 className="font-serif text-4xl">Projet introuvable</h1><Link to="/projets" className="gold-line">Retour aux projets</Link></div>;
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(idx + 1) % projects.length];
 
@@ -201,7 +210,7 @@ function ProjectDetail() {
       </section>
 
       {/* Next project */}
-      <section className="px-6 lg:px-12 pb-24 border-t border-border pt-16">
+      {next && <section className="px-6 lg:px-12 pb-24 border-t border-border pt-16">
         <div className="mx-auto max-w-7xl">
           <Link
             to="/projets/$slug"
@@ -219,7 +228,7 @@ function ProjectDetail() {
             </h2>
           </Link>
         </div>
-      </section>
+      </section>}
     </>
   );
 }
