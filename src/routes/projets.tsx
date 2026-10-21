@@ -1,10 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { projects } from "@/data/portfolio";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { githubProjectsQuery } from "@/lib/github-projects.query";
 import { ProjectRow } from "@/components/ProjectRow";
 import { Reveal, SplitWords } from "@/components/Reveal";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/projets")({
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(githubProjectsQuery); },
+  errorComponent: () => <p className="px-6 pt-40 text-muted-foreground">Impossible de charger les projets. Réessayez dans un instant.</p>,
+  notFoundComponent: () => <p className="px-6 pt-40 text-muted-foreground">Page introuvable.</p>,
   head: () => ({
     meta: [
       { title: "Projets — Jenovic Ilambu" },
@@ -14,6 +18,8 @@ export const Route = createFileRoute("/projets")({
           "Sélection de projets web réalisés par Jenovic Ilambu : sites vitrines, plateformes éducatives, ONG et solutions sur-mesure depuis Kinshasa.",
       },
       { property: "og:title", content: "Projets — Jenovic Ilambu" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         property: "og:description",
         content: "Sélection de projets web réalisés par Jenovic Ilambu.",
@@ -24,6 +30,7 @@ export const Route = createFileRoute("/projets")({
 });
 
 function ProjectsPage() {
+  const { data: projects } = useSuspenseQuery(githubProjectsQuery);
   return (
     <>
       <section className="px-6 lg:px-12 pt-40 pb-16">
