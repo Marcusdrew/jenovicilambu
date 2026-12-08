@@ -30,8 +30,8 @@ export const Route = createFileRoute("/")({
         content:
           "Portfolio de Jenovic Ilambu — sites vitrines, plateformes web et solutions sur-mesure depuis Kinshasa.",
       },
-      { property: "og:image", content: "https://avatars.githubusercontent.com/u/183597529?v=4" },
-      { name: "twitter:image", content: "https://avatars.githubusercontent.com/u/183597529?v=4" },
+      { property: "og:image", content: profile.avatar },
+      { name: "twitter:image", content: profile.avatar },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

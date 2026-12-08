@@ -318,5 +318,6 @@ export const profile = {
   bio: "Développeur fullstack basé à Kinshasa. Je conçois et construis des interfaces soignées — du site vitrine à la plateforme complète, du front au back, avec l'expérience utilisateur comme point cardinal.",
   email: "ilambudj@gmail.com",
   github: "https://github.com/Marcusdrew",
-  avatar: avatarAsset.url,
+  // Resolve the managed asset on its public host: Vercel does not serve /__l5e/.
+  avatar: new URL(avatarAsset.url, "https://jenovicilambu.lovable.app").href,
 };
