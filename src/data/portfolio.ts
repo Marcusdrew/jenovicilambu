@@ -1,3 +1,5 @@
+import avatarAsset from "@/assets/jenovic-ilambu.jpg.asset.json";
+
 export type Project = {
   slug: string;
   title: string;
@@ -316,5 +318,5 @@ export const profile = {
   bio: "Développeur fullstack basé à Kinshasa. Je conçois et construis des interfaces soignées — du site vitrine à la plateforme complète, du front au back, avec l'expérience utilisateur comme point cardinal.",
   email: "ilambudj@gmail.com",
   github: "https://github.com/Marcusdrew",
-  avatar: "https://avatars.githubusercontent.com/u/183597529?v=4",
+  avatar: avatarAsset.url,
 };

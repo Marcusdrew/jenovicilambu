@@ -176,10 +176,12 @@ function HomePage() {
           <div className="md:col-span-6 md:col-start-7 space-y-6">
             <Reveal delay={0.1}>
               <div className="flex items-center gap-5 mb-8">
-                <MaskReveal className="w-20 h-20 rounded-full overflow-hidden border border-gold/40">
+                <MaskReveal immediate className="w-20 h-20 shrink-0 rounded-full overflow-hidden border border-gold/40">
                   <img
                     src={profile.avatar}
                     alt={profile.name}
+                    width={80}
+                    height={80}
                     className="w-full h-full object-cover"
                   />
                 </MaskReveal>
