@@ -17,6 +17,7 @@ export type GithubRepository = {
 const excludedRepositories = new Set([
   "marcusdrew/jenovicilambu",
   "marcusdrew/mon-portfolio",
+  "marcusdrew/shiku-audience-prototype",
 ]);
 
 export function websiteUrl(value: string | null): string | undefined {
